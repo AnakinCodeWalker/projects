@@ -32,6 +32,9 @@ export const confirmResetPassword = {
     CONFIRM_RESET_PASSWORD_API: "/api/v1/users/confirmResetPassword"
 }
 
+export const fetchCourseCategories ={
+    COURSE_CATEGORIES_API : "/api/v1/category/getAll"
+}
 /*
 
 userRouter.route("/sendOtp").post(sendOtp)

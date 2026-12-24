@@ -1,0 +1,4 @@
+node_modules
+.env
+public/temp/my-uploads/*
+!public/temp/my-uploads/.gitkeep

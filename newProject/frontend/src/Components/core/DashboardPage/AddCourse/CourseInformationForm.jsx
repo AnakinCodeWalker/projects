@@ -1,8 +1,11 @@
 // 1: 05 min se dekho label mai htmlfor add kro ..
 
-import React, { useState } from 'react'
-import { get, useForm } from 'react-hook-form'
+import { useState, useEffect } from 'react'
+import { useForm } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
+import RequirementField from './RequirementField'
+import { apiConnector } from '../../../../services/apiconnector'
+import { fetchCourseCategories } from '../../../../services/api'
 
 const CourseInformationForm = () => {
 
@@ -23,9 +26,12 @@ const CourseInformationForm = () => {
     const getCategories = async () => {
       SetLoading(true)
 
-      // CourseCategories -- api call 
+       
 
-      const categories = await "api call";
+      const categories = await apiConnector(
+        "GET",
+        fetchCourseCategories.COURSE_CATEGORIES_API
+      )
       if (categories.length > 0) {
         setCourseCategories(categories)
       }
@@ -58,7 +64,7 @@ const CourseInformationForm = () => {
       className='rounded-md border border-black p-6 space-y-8'
     >
       <div>
-        <label>Course Title</label>
+        <label htmlFor='courseTitle'>Course Title</label>
 
         <input type="text"
           id='courseTitle'
@@ -77,7 +83,7 @@ const CourseInformationForm = () => {
 
 
       <div>
-        <label>Course short description </label>
+        <label htmlFor='courseShortDesc' >Course short description </label>
         <textarea name="" id="courseShortDesc"
           placeholder='enter Description'
           {
@@ -97,7 +103,7 @@ const CourseInformationForm = () => {
 
 
       <div>
-        <label>Course Price </label>
+        <label htmlFor='coursePrice' >Course Price </label>
 
         <input
           id='coursePrice'
@@ -108,7 +114,7 @@ const CourseInformationForm = () => {
         {
           errors.coursePrice && (
             <span>
-              Course Price is reuqired
+              Course Price is required
             </span>
           )
         }
@@ -116,7 +122,7 @@ const CourseInformationForm = () => {
 
       <div>
 
-        <label >Course Category </label>
+        <label htmlFor='courseCategory' >Course Category </label>
         <select id="courseCategory"
           defaultValue=""
           {
@@ -124,7 +130,7 @@ const CourseInformationForm = () => {
 
           }
         >
-          <option value="" disabled>Choose a category</option>
+          <option value="" disabled>Choose a Category</option>
 
           {
             !Loading && courseCategories.map((category, index) => (
@@ -137,7 +143,7 @@ const CourseInformationForm = () => {
 
         {
           errors.courseCategory &&
-          <span>
+          <span> 
             course category is required
           </span>
         }
@@ -145,41 +151,41 @@ const CourseInformationForm = () => {
 
       </div>
 
-{/* 
+      {/* 
 
           add 2 components
 
 */}
 
 
-{/* benefits of the course */}
+      {/* benefits of the course */}
 
-<div>
-  <label htmlFor="">benefits of the course</label>
+      <div>
+        <label htmlFor='courseBenefits'>benefits of the course</label>
 
-<textarea name="" id="courseBenefits"
-placeholder='enter benefits of the course '
-{...register("courseBenefits",{required:true})}
-className='min-h-[130px] w-full'
-/>
-{
-  errors.courseBenefits && (
-    <span>
-      benefits of the course are reuired
-    </span>
-  )
-}
-</div>
+        <textarea name="" id="courseBenefits"
+          placeholder='enter benefits of the course '
+          {...register("courseBenefits", { required: true })}
+          className='min-h-[130px] w-full'
+        />
+        {
+          errors.courseBenefits && (
+            <span>
+              benefits of the course are reuired
+            </span>
+          )
+        }
+      </div>
 
-<RequirementField
-name="courseRequirements"
-label="Requirements/Instructions"
-register={register}
-errors={errors}
-setValue={setValue}
-getValues={getValues}
+      <RequirementField
+        name="courseRequirements"
+        label="Requirements/Instructions"
+        register={register}
+        errors={errors}
+        setValue={setValue}
+        getValues={getValues}
 
-/>
+      />
     </form>
   )
 }

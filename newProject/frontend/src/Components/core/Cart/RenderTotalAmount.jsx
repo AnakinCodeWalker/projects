@@ -1,7 +1,6 @@
 //  write the handleBuyCourse function ..
 // in here inside the button 
 
-import React from 'react'
 import { useSelector } from 'react-redux'
 import CtaButton from '../HomePage/CtaButton'
 

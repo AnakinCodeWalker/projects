@@ -41,7 +41,7 @@ const EnrolledCourses = () => {
   return (
     <div>
 
-      <div className='text-center font-bold mx-auto'>
+      <div className='text-center font-bold mx-auto text-white'>
         <div>Enrolled course</div>
         {
           !enrolledCourses ? (<div className=" overflow-y-hidden overflow-x-hidden  bg-black  h-screen w-full flex items-center justify-center">

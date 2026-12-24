@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 
 const RequirementField = ({name,label , register , errors, setValue ,getValues}) => {
   
+  //form mai add and remove krne ka fucntionallity 
+  
   const [requirement ,setRequirement ] = useState("")
   const [requirementList ,setRequirementList] = useState([])
 
